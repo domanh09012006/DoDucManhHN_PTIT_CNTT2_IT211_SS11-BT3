@@ -1,0 +1,41 @@
+PHAN 1 - PHAN TICH LOGIC KICH BAN PHUC TAP
+
+Kich ban:
+- Nguoi dung A them san pham X vao gio hang so luong 5.
+- Nguoi dung B mua 3 san pham X, ton kho giam tu 8 xuong 5.
+- Nguoi dung A cap nhat so luong san pham X trong gio len 7.
+
+Diem co the gay loi neu ShoppingCartService khong xu ly dung:
+1) Ton kho bi thay doi dong thoi
+   - A dang co 5 trong gio, nhung ton kho thuc te con 5.
+   - Neu he thong chi kiem tra ton kho tai luc them vao gio, cap nhat len 7 se vuot ton kho.
+   - He qua: gio hang vuot ton kho, khi thanh toan se bi tu choi hoac he thong ban qua ton kho.
+
+2) Khong dong bo gia hien hanh
+   - Neu gia san pham X thay doi sau khi A them vao gio, cap nhat so luong se dung gia cu neu khong reload gia.
+   - He qua: tong tien sai, tranh chap gia va thieu doanh thu.
+
+3) So luong khong hop le
+   - Neu cap nhat cho phep so luong <= 0, gio hang co the co item vo nghia.
+   - He qua: tong tien am/0, sai lech khi tinh khuyen mai, thue, hoac phi ship.
+
+4) San pham bi xoa khoi he thong
+   - Neu X bi xoa sau khi A them vao gio, cap nhat hoac xoa san pham X co the bi loi null.
+   - He qua: gio hang khong the thao tac, can xu ly minh bach (cho phep xoa, thong bao ro rang).
+
+5) Cap nhat gio hang khong atomic
+   - Neu add/update khong kiem tra lai ton kho ngay truoc khi save, se co race condition.
+   - He qua: thong tin gio hang va ton kho khong nhat quan.
+
+Ngoai le/hanh vi khong mong muon co the xay ra:
+- IllegalArgumentException: so luong <= 0.
+- IllegalArgumentException: ton kho khong du khi add/update.
+- IllegalStateException: san pham khong con trong gio khi update/remove.
+- IllegalArgumentException: san pham khong ton tai khi add/update.
+- Loi tinh tong tien sai do gia khong cap nhat theo gia hien hanh.
+
+Huong xu ly ky thuat can kiem thu:
+- Moi lan add/update phai kiem tra ton kho hien hanh va cap nhat gia hien hanh.
+- Neu san pham bi xoa, cap nhat phai thong bao ro rang; xoa khoi gio thi van cho phep.
+- Kiem tra add/update/remove co goi luu gio hang va tinh tong tien chinh xac.
+
