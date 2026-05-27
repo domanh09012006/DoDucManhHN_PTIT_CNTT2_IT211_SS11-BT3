@@ -1,0 +1,88 @@
+PHAN TICH KICH BAN PHUC TAP CHO GIO HANG
+
+1. Mo ta kich ban
+
+* Nguoi dung A them san pham X vao gio hang voi so luong 5.
+* Ton kho hien tai cua san pham X la 8.
+* Sau do, nguoi dung B mua 3 san pham X.
+* Ton kho cua san pham X giam con 5.
+* Tiep theo, nguoi dung A cap nhat so luong san pham X trong gio len 7.
+
+---
+
+2. Van de co the xay ra
+
+Trong truong hop nay, gio hang cua nguoi dung A dang luu thong tin cu trong khi ton kho thuc te da thay doi do giao dich cua nguoi dung B.
+
+Neu ShoppingCartService khong kiem tra lai ton kho moi nhat truoc khi cap nhat gio hang, he thong co the:
+
+* cho phep nguoi dung A dat 7 san pham trong khi kho chi con 5
+* dan den tinh trang overselling
+* du lieu gio hang va ton kho khong dong bo
+
+---
+
+3. Loi tiem an trong ShoppingCartService
+
+a. Khong kiem tra ton kho moi nhat
+
+Neu service chi dung du lieu cu trong gio hang ma khong truy van ProductRepository de lay ton kho hien tai, so luong trong gio co the vuot qua ton kho thuc te.
+
+---
+
+b. Khong validate so luong
+
+Neu nguoi dung nhap:
+
+* 0
+* so am
+* so qua lon
+
+ma service khong kiem tra, gio hang se chua du lieu khong hop le.
+
+---
+
+c. Gia san pham khong duoc cap nhat
+
+Neu gio hang luu gia cu tai thoi diem them vao gio thay vi lay gia moi nhat tu Product, tong tien co the sai.
+
+Dieu nay vi pham quy tac:
+
+* gia phai dua tren gia hien hanh cua san pham.
+
+---
+
+d. San pham bi xoa khoi he thong
+
+Neu san pham da bi xoa nhung van ton tai trong gio hang:
+
+* update so luong co the gay loi NullPointerException
+* remove san pham co the khong hoat dong dung
+* gio hang co the chua du lieu rac
+
+---
+
+4. Ngoai le co the xay ra
+
+Neu ShoppingCartService khong duoc thiet ke va kiem thu ky luong, co the xuat hien:
+
+* IllegalArgumentException khi so luong khong hop le
+* IllegalStateException khi ton kho khong du
+* NullPointerException khi san pham khong ton tai
+* du lieu gio hang khong dong bo voi database
+* tong tien tinh sai
+* overselling trong he thong
+
+---
+
+5. Ket luan
+
+ShoppingCartService can:
+
+* luon kiem tra ton kho moi nhat
+* validate so luong dau vao
+* lay gia hien hanh cua san pham
+* xu ly ro rang truong hop san pham bi xoa
+* dong bo du lieu gio hang va database
+
+Neu khong kiem thu day du cac truong hop bien va tinh huong dong thoi, he thong co the gay sai lech ton kho, tinh sai tong tien va anh huong truc tiep den trai nghiem nguoi dung.
